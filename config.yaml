@@ -1,0 +1,97 @@
+seed: 42
+n_clients: 50
+horizon_days: 504
+n_assets: 40
+
+rebalance:
+  frequency_days: 21
+  drift_threshold: 0.03
+  min_trade_notional: 100.0
+
+cost_model:
+  commission_bps: 2.0
+  slippage_bps: 5.0
+  market_impact_coeff: 0.10
+  max_adv_participation: 0.05
+
+market:
+  source: "synthetic"
+  annual_risk_free_rate: 0.035
+
+risk:
+  estimator: "ledoit_wolf"
+  lookback_days: 63
+
+optimization:
+  optimizer: "mean_variance"
+
+profile_policies:
+  CONSERVATIVE:
+    profile: "CONSERVATIVE"
+    max_risk_rating: 2
+    asset_class_bounds:
+      EQUITY: [0.05, 0.25]
+      BOND: [0.40, 0.75]
+      CASH_EQUIV: [0.10, 0.40]
+      COMMODITY: [0.00, 0.05]
+      REIT: [0.00, 0.10]
+    max_single_weight: 0.12
+    min_cash_buffer: 0.10
+    max_turnover_per_rebalance: 0.20
+    target_volatility: 0.06
+
+  MODERATE:
+    profile: "MODERATE"
+    max_risk_rating: 3
+    asset_class_bounds:
+      EQUITY: [0.20, 0.45]
+      BOND: [0.30, 0.60]
+      CASH_EQUIV: [0.05, 0.25]
+      COMMODITY: [0.00, 0.10]
+      REIT: [0.00, 0.15]
+    max_single_weight: 0.15
+    min_cash_buffer: 0.07
+    max_turnover_per_rebalance: 0.25
+    target_volatility: 0.09
+
+  BALANCED:
+    profile: "BALANCED"
+    max_risk_rating: 4
+    asset_class_bounds:
+      EQUITY: [0.35, 0.65]
+      BOND: [0.20, 0.45]
+      CASH_EQUIV: [0.03, 0.20]
+      COMMODITY: [0.00, 0.12]
+      REIT: [0.00, 0.15]
+    max_single_weight: 0.18
+    min_cash_buffer: 0.05
+    max_turnover_per_rebalance: 0.30
+    target_volatility: 0.12
+
+  GROWTH:
+    profile: "GROWTH"
+    max_risk_rating: 5
+    asset_class_bounds:
+      EQUITY: [0.50, 0.85]
+      BOND: [0.05, 0.30]
+      CASH_EQUIV: [0.02, 0.15]
+      COMMODITY: [0.00, 0.15]
+      REIT: [0.00, 0.20]
+    max_single_weight: 0.20
+    min_cash_buffer: 0.03
+    max_turnover_per_rebalance: 0.35
+    target_volatility: 0.16
+
+  AGGRESSIVE:
+    profile: "AGGRESSIVE"
+    max_risk_rating: 5
+    asset_class_bounds:
+      EQUITY: [0.65, 0.95]
+      BOND: [0.00, 0.20]
+      CASH_EQUIV: [0.02, 0.10]
+      COMMODITY: [0.00, 0.20]
+      REIT: [0.00, 0.25]
+    max_single_weight: 0.25
+    min_cash_buffer: 0.02
+    max_turnover_per_rebalance: 0.45
+    target_volatility: 0.22

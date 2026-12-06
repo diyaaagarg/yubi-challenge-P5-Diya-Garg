@@ -1,0 +1,81 @@
+{
+  "performance": {
+    "baseline": {
+      "account_days_per_sec": 519.5,
+      "breach_count": 0,
+      "horizon_days": 504,
+      "label": "baseline_50x504",
+      "n_clients": 50,
+      "p50_latency_ms": 23.923,
+      "p95_latency_ms": 34.958,
+      "p99_latency_ms": 42.743,
+      "peak_memory_mb": 8.94,
+      "total_trades": 34665,
+      "wall_seconds": 48.504
+    },
+    "scale_10x": {
+      "account_days_per_sec": 1163.9,
+      "breach_count": 0,
+      "horizon_days": 63,
+      "label": "scale_10x_500x63",
+      "n_clients": 500,
+      "p50_latency_ms": 9.046,
+      "p95_latency_ms": 12.407,
+      "p99_latency_ms": 13.667,
+      "peak_memory_mb": 82.66,
+      "total_trades": 60023,
+      "wall_seconds": 27.065
+    }
+  },
+  "statistical_validation": {
+    "active_max_drawdown": {
+      "ci_high": 0.09346440787167042,
+      "ci_low": 0.06369813490023082,
+      "mean": 0.07738728950327328
+    },
+    "active_sharpe": {
+      "ci_high": 0.5754882362259655,
+      "ci_low": -0.29577663645398117,
+      "mean": 0.12439047328397941
+    },
+    "clients_per_seed": 10,
+    "equal_weight_max_drawdown": {
+      "ci_high": 0.10955254156390584,
+      "ci_low": 0.07173539853420857,
+      "mean": 0.08854603550886038
+    },
+    "equal_weight_sharpe": {
+      "ci_high": 0.6622327301499585,
+      "ci_low": -0.3457023092611861,
+      "mean": 0.1462903044927866
+    },
+    "horizon_days": 252,
+    "n_seeds": 20,
+    "paired_diff_vs_equal_weight": {
+      "baseline_name": "EqualWeightMonthly",
+      "ci_high": 0.07758389787779639,
+      "ci_low": -0.11872666192086481,
+      "is_significant": false,
+      "mean_diff": -0.02189983120880717,
+      "p_value_one_sided": 0.6395
+    },
+    "paired_diff_vs_static_benchmark": {
+      "baseline_name": "StaticStrategicBuyAndHold",
+      "ci_high": 0.08075868981946813,
+      "ci_low": -0.06509391459583692,
+      "is_significant": false,
+      "mean_diff": 0.008502960649157405,
+      "p_value_one_sided": 0.3825
+    },
+    "static_benchmark_max_drawdown": {
+      "ci_high": 0.1106127501702316,
+      "ci_low": 0.07477456859047356,
+      "mean": 0.09090194269620316
+    },
+    "static_benchmark_sharpe": {
+      "ci_high": 0.6067573816998922,
+      "ci_low": -0.35272763829656334,
+      "mean": 0.11588751263482204
+    }
+  }
+}

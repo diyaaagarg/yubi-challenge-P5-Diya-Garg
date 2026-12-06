@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools==75.8.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portfolio-ms"
+version = "0.1.0"
+description = "Autonomous Multi-Agent Portfolio Management System with Zero-Breach Compliance Invariants"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "numpy==2.2.6",
+    "scipy==1.15.2",
+    "pydantic==2.11.4",
+    "PyYAML==6.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.5",
+    "pytest-xdist==3.6.1",
+    "hypothesis==6.131.9",
+    "pytest-cov==6.1.1",
+    "ruff==0.11.8",
+    "mypy==1.15.0",
+    "types-PyYAML==6.0.12.20250402",
+]
+
+[project.scripts]
+portfolio-ms = "portfolio_ms.app.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "RUF"]
+ignore = []
+
+[tool.ruff.lint.isort]
+known-first-party = ["portfolio_ms"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_any_generics = true
+no_implicit_reexport = true
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["scipy.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "unit: Unit tests for isolated domain and module logic",
+    "contract: Liskov Substitution Principle contract tests for Protocols",
+    "invariants: Property-based and simulation-wide compliance invariants",
+    "stress: Adversarial market and out-of-sample stress tests",
+    "integration: Full end-to-end pipeline and CLI tests",
+    "slow: Full 50x504 end-to-end simulation tests",
+    "bench: Latency and throughput benchmark tests",
+]
