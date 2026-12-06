@@ -2,7 +2,6 @@ Submission Header: Problem 5 – Autonomous Portfolio Management System
 Candidate Name: DIYA GARG
 Institution & Roll Identifier: VIT Bhopal | 23BCE10125
 GitHub Repository Link: https://github.com/diyaaagarg/yubi-challenge-P5-Diya-Garg
-Target Commit Hash: <SHA>
 
 ## 1. Problem Definition
 Engineer a deterministic multi-agent asset management platform executing continuous portfolio management across 50 distinct client accounts over a 504-trading-day (2-year) horizon with zero compliance breaches or unsuitable trades across adversarial regimes and out-of-sample data.
